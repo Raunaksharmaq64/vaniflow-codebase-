@@ -1,0 +1,270 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================================================== */
+/* VaaniFlow Design System Tokens — Light Theme (Phase 7.2)                   */
+/* Clean neutral desktop palette — solid colors only, WCAG AA tuned.          */
+/* ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Core surfaces */
+  --vf-bg: #f7f7f8;
+  --vf-sidebar: #eeeef1;
+  --vf-surface: #ffffff;
+  --vf-surface-elevated: #f2f2f5;
+  --vf-surface-hover: #e7e7ec;
+
+  /* Borders */
+  --vf-border: #dddde3;
+  --vf-border-strong: #c8c8d2;
+
+  /* Text */
+  --vf-text-primary: #18181b;
+  --vf-text-secondary: #62626d;
+  --vf-text-muted: #71717a;
+  --vf-text-disabled: #9999a3;
+
+  /* Brand Accent */
+  --vf-accent: #5553d9;
+  --vf-accent-fill: #5553d9;
+  --vf-accent-fill-hover: #4543c7;
+  --vf-accent-soft: #f0effd;
+  --vf-accent-text: #4543c7;
+
+  /* Semantic States */
+  --vf-success: #237a52;
+  --vf-success-soft: #edf7f2;
+  --vf-success-border: #b8dfcb;
+
+  --vf-warning: #98610f;
+  --vf-warning-soft: #fdf6e9;
+  --vf-warning-border: #ebd19e;
+
+  --vf-error: #b42318;
+  --vf-error-soft: #fdf0ef;
+  --vf-error-border: #f4c3be;
+
+  --vf-info: #1d4ed8;
+  --vf-info-soft: #eff6ff;
+  --vf-info-border: #bfdbfe;
+
+  --vf-recording: #b42318;
+  --vf-recording-soft: #fdf0ef;
+  --vf-recording-border: #f4c3be;
+
+  --vf-processing: #5553d9;
+  --vf-processing-soft: #f0effd;
+  --vf-processing-border: #cccbf5;
+
+  --vf-offline: #62626d;
+  --vf-offline-soft: #eeeef1;
+  --vf-offline-border: #dddde3;
+
+  /* Typography */
+  --vf-font-display: 'Geist Sans', 'Inter Variable', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --vf-font-sans: 'Geist Sans', 'Inter Variable', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --vf-font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Scrollbar */
+  --vf-scrollbar: rgb(24 24 27 / 0.14);
+  --vf-scrollbar-hover: rgb(24 24 27 / 0.26);
+}
+
+/* ========================================================================== */
+/* VaaniFlow Design System Tokens — Dark Theme (Phase 7.2)                    */
+/* Calm graphite surfaces, restrained indigo accent, solid colors only.       */
+/* ========================================================================== */
+
+.dark {
+  color-scheme: dark;
+
+  /* Core surfaces */
+  --vf-bg: #101114;
+  --vf-sidebar: #16171b;
+  --vf-surface: #1d1f24;
+  --vf-surface-elevated: #25272e;
+  --vf-surface-hover: #2d3038;
+
+  /* Borders */
+  --vf-border: #30323a;
+  --vf-border-strong: #3e404a;
+
+  /* Text */
+  --vf-text-primary: #f4f4f5;
+  --vf-text-secondary: #a1a1aa;
+  --vf-text-muted: #71717a;
+  --vf-text-disabled: #52525b;
+
+  /* Brand Accent */
+  --vf-accent: #7775f5;
+  --vf-accent-fill: #6462e0;
+  --vf-accent-fill-hover: #8b89ff;
+  --vf-accent-soft: #1e1e36;
+  --vf-accent-text: #a5a3ff;
+
+  /* Semantic States */
+  --vf-success: #79c9a2;
+  --vf-success-soft: #13261f;
+  --vf-success-border: #214537;
+
+  --vf-warning: #d8ad68;
+  --vf-warning-soft: #271f12;
+  --vf-warning-border: #4a3a1f;
+
+  --vf-error: #f08080;
+  --vf-error-soft: #2b1717;
+  --vf-error-border: #512929;
+
+  --vf-info: #78a9ff;
+  --vf-info-soft: #131e30;
+  --vf-info-border: #243b5e;
+
+  --vf-recording: #f08080;
+  --vf-recording-soft: #2b1717;
+  --vf-recording-border: #512929;
+
+  --vf-processing: #a5a3ff;
+  --vf-processing-soft: #1e1e36;
+  --vf-processing-border: #38376b;
+
+  --vf-offline: #a1a1aa;
+  --vf-offline-soft: #1d1f24;
+  --vf-offline-border: #30323a;
+
+  /* Scrollbar */
+  --vf-scrollbar: rgb(244 244 245 / 0.14);
+  --vf-scrollbar-hover: rgb(244 244 245 / 0.24);
+}
+
+/* ========================================================================== */
+/* Tailwind v4 Token Mapping                                                  */
+/* ========================================================================== */
+
+@theme inline {
+  --color-vf-bg: var(--vf-bg);
+  --color-vf-sidebar: var(--vf-sidebar);
+  --color-vf-surface: var(--vf-surface);
+  --color-vf-surface-elevated: var(--vf-surface-elevated);
+  --color-vf-surface-hover: var(--vf-surface-hover);
+
+  --color-vf-border: var(--vf-border);
+  --color-vf-border-strong: var(--vf-border-strong);
+
+  --color-vf-text-primary: var(--vf-text-primary);
+  --color-vf-text-secondary: var(--vf-text-secondary);
+  --color-vf-text-muted: var(--vf-text-muted);
+  --color-vf-text-disabled: var(--vf-text-disabled);
+
+  --color-vf-accent: var(--vf-accent);
+  --color-vf-accent-fill: var(--vf-accent-fill);
+  --color-vf-accent-fill-hover: var(--vf-accent-fill-hover);
+  --color-vf-accent-soft: var(--vf-accent-soft);
+  --color-vf-accent-text: var(--vf-accent-text);
+
+  --color-vf-success: var(--vf-success);
+  --color-vf-success-soft: var(--vf-success-soft);
+  --color-vf-success-border: var(--vf-success-border);
+
+  --color-vf-warning: var(--vf-warning);
+  --color-vf-warning-soft: var(--vf-warning-soft);
+  --color-vf-warning-border: var(--vf-warning-border);
+
+  --color-vf-error: var(--vf-error);
+  --color-vf-error-soft: var(--vf-error-soft);
+  --color-vf-error-border: var(--vf-error-border);
+
+  --color-vf-info: var(--vf-info);
+  --color-vf-info-soft: var(--vf-info-soft);
+  --color-vf-info-border: var(--vf-info-border);
+
+  --color-vf-recording: var(--vf-recording);
+  --color-vf-recording-soft: var(--vf-recording-soft);
+  --color-vf-recording-border: var(--vf-recording-border);
+
+  --color-vf-processing: var(--vf-processing);
+  --color-vf-processing-soft: var(--vf-processing-soft);
+  --color-vf-processing-border: var(--vf-processing-border);
+
+  --color-vf-offline: var(--vf-offline);
+  --color-vf-offline-soft: var(--vf-offline-soft);
+  --color-vf-offline-border: var(--vf-offline-border);
+
+  --font-display: var(--vf-font-display);
+  --font-sans: var(--vf-font-sans);
+  --font-mono: var(--vf-font-mono);
+}
+
+/* ========================================================================== */
+/* Base Document Styles                                                       */
+/* ========================================================================== */
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--vf-bg);
+  color: var(--vf-text-primary);
+  font-family: var(--vf-font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Consistent visible keyboard focus ring (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 2px solid var(--vf-accent);
+  outline-offset: 2px;
+}
+
+/* Native form control text consistency */
+select,
+input[type='text'],
+input[type='password'] {
+  color: var(--vf-text-primary);
+}
+
+/* Safe area support for mobile devices */
+@supports (padding: max(0px)) {
+  .vf-safe-top {
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
+  .vf-safe-bottom {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Respect OS reduced-motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle native-feeling scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vf-scrollbar);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vf-scrollbar-hover);
+}

@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+backend/.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+desktop/node_modules/
+desktop/dist/
+desktop/.vite/
+coverage/
+desktop/coverage/
+*.tsbuildinfo
+
+# Rust / Tauri
+desktop/src-tauri/target/
+desktop/src-tauri/resources/
+*.pdb
+
+# Local environment & secrets
+.env
+.env.local
+.env.*.local
+*.token
+*.key
+*.pem
+
+# Local runtime data & SQLite
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+data/
+logs/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

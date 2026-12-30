@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="author" content="Raunak Sharma" />
+<title>VaaniFlow — Offline Help &amp; User Guide</title>
+<style>
+  :root {
+    --bg: #101114;
+    --sidebar: #141519;
+    --surface: #191B20;
+    --border: #2B2D35;
+    --text: #F5F5F7;
+    --muted: #A1A4AE;
+    --subtle: #777B87;
+    --accent: #7869E6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+  aside {
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 20px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; margin-bottom: 18px; }
+  .brand img { width: 26px; height: 26px; border-radius: 6px; }
+  nav a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  nav a:hover { background: var(--surface); color: var(--text); }
+  main { padding: 36px 48px; max-width: 920px; }
+  h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  h2 { font-size: 19px; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 14.5px; margin: 18px 0 6px; color: var(--text); }
+  p, li { color: var(--muted); font-size: 14px; }
+  code, pre {
+    font-family: Consolas, "Cascadia Code", monospace;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  code { padding: 1px 6px; font-size: 12.5px; color: var(--text); }
+  pre { padding: 12px 14px; overflow-x: auto; font-size: 12.5px; color: var(--text); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: var(--surface); color: var(--text); }
+  td { color: var(--muted); }
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 14px 0;
+  }
+  .shot { width: 100%; border-radius: 8px; border: 1px solid var(--border); margin: 12px 0; }
+  a { color: #A69BF5; }
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--subtle);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  @media (max-width: 780px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 24px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <img src="assets/vaaniflow-icon.png" alt="VaaniFlow logo" />
+      <span>VaaniFlow Help</span>
+    </div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#requirements">System Requirements</a>
+      <a href="#editions">Lite vs Offline</a>
+      <a href="#verify">SHA-256 Verification</a>
+      <a href="#first-session">First Voice Session</a>
+      <a href="#workspace">Dashboard Overview</a>
+      <a href="#privacy">Privacy &amp; Data</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#faq">FAQ</a>
+      <a href="#developer">Developer</a>
+    </nav>
+  </aside>
+  <main>
+    <h1>VaaniFlow — Offline Help &amp; User Guide</h1>
+    <p><strong>Version 0.1.0 (Internal Beta)</strong> · Offline Intelligent Voice Typing for Windows · Developed by Raunak Sharma</p>
+    <div class="callout">
+      <strong>Complete-Utterance Transcription:</strong> Live word-by-word typing (Live Mode) is disabled and deferred. VaaniFlow transcribes your speech locally after you stop recording with <code>Ctrl + Shift + Space</code> or the floating widget <strong>Stop</strong> button.
+    </div>
+
+    <h2 id="overview">Overview</h2>
+    <p>VaaniFlow converts natural <strong>English</strong>, <strong>Roman Hinglish</strong>, and optional <strong>Hindi</strong> speech into text across compatible Windows apps using local CPU INT8 inference (Faster Whisper &amp; Hinglish Swift). Zero accounts, zero cloud APIs, zero telemetry.</p>
+
+    <h2 id="requirements">System Requirements</h2>
+    <ul>
+      <li><strong>OS:</strong> Windows 11 (x64) minimum tested baseline</li>
+      <li><strong>CPU / RAM:</strong> AMD Ryzen 5 (4C/8T) CPU-only, 8 GB RAM</li>
+      <li><strong>Storage:</strong> ~600 MB–1.2 GB free disk space depending on edition and models</li>
+      <li><strong>Runtime:</strong> Microsoft Edge WebView2 Runtime (built into Windows 11). Users do <em>not</em> need Python, Node.js, Rust, Git, Docker, or PyTorch.</li>
+    </ul>
+
+    <h2 id="editions">Lite vs Complete Offline</h2>
+    <table>
+      <tr><th>Aspect</th><th>VaaniFlow Lite</th><th>VaaniFlow Complete Offline</th></tr>
+      <tr><td>Installer Size (pre-Phase-7.6 baseline)</td><td>~78.93 MB</td><td>~552.73 MB</td></tr>
+      <tr><td>Bundled AI Models</td><td>None (download on first run)</td><td>Whisper Small + Hinglish Swift</td></tr>
+      <tr><td>Offline Inference After Setup</td><td>Yes</td><td>Yes</td></tr>
+    </table>
+
+    <h2 id="verify">SHA-256 Verification</h2>
+    <pre>Get-FileHash "PATH-TO-INSTALLER.exe" -Algorithm SHA256</pre>
+    <p>Compare the result against <code>SHA256SUMS.txt</code>. Current internal-beta installers are unsigned; never disable Windows Defender or SmartScreen.</p>
+
+    <h2 id="first-session">First Voice Typing Session</h2>
+    <ol>
+      <li>Open <strong>Notepad</strong> and place your cursor inside the text area.</li>
+      <li>Press <code>Ctrl + Shift + Space</code> to start recording.</li>
+      <li>Speak naturally (e.g. <em>"Hello everyone. This is my first voice typing session using VaaniFlow."</em> or <em>"Hello dosto, main VaaniFlow ka use karke voice typing kar raha hoon."</em>).</li>
+      <li>Press <code>Ctrl + Shift + Space</code> again (or click <strong>Stop</strong>) to transcribe locally and insert text.</li>
+    </ol>
+
+    <h2 id="workspace">Dashboard Overview</h2>
+    <img class="shot" src="assets/dashboard-workspace-dark.png" alt="VaaniFlow Dashboard workspace screenshot" />
+    <p><em>Real captured application screenshot from VaaniFlow development build (replace if Phase 7.6 updates UI layout).</em></p>
+
+    <h2 id="privacy">Privacy &amp; Data Locations</h2>
+    <p>Writable application data is stored strictly on your PC under <code>%LOCALAPPDATA%\VaaniFlow</code> (<code>vaaniflow.db</code>, <code>models\</code>, <code>session.token</code>). Uninstall preserves user data by default.</p>
+
+    <h2 id="troubleshooting">Quick Troubleshooting</h2>
+    <ul>
+      <li><strong>No text inserted:</strong> Verify microphone permission in Windows Privacy Settings, test local audio playback on the Dashboard, and keep focus in the target app.</li>
+      <li><strong>Backend Disconnected:</strong> Wait a few seconds after launch and click Refresh on System Health. Check for port <code>8765</code> conflicts.</li>
+      <li><strong>Full matrix:</strong> Open <code>VAANIFLOW_TROUBLESHOOTING_GUIDE.md</code> in this folder.</li>
+    </ul>
+
+    <h2 id="faq">Quick FAQ</h2>
+    <ul>
+      <li><strong>Is VaaniFlow free?</strong> Yes, no paid API keys or subscriptions required.</li>
+      <li><strong>Does it upload my voice?</strong> No, all inference runs locally on <code>127.0.0.1</code>.</li>
+      <li><strong>Does it auto-send messages?</strong> No, trailing newlines are stripped and Enter is never pressed automatically.</li>
+      <li><strong>Full FAQ (26 entries):</strong> Open <code>VAANIFLOW_FAQ.md</code> in this folder.</li>
+    </ul>
+
+    <h2 id="developer">Developer</h2>
+    <p><strong>Raunak Sharma</strong> — Creator &amp; Developer of VaaniFlow · Full-Stack &amp; AI Software Engineer</p>
+    <p>
+      <a href="https://raunaksharmaq64.github.io/portfolieo/">Portfolio</a> ·
+      <a href="https://github.com/raunaksharmaq64">GitHub</a>
+    </p>
+
+    <footer>
+      <span>VaaniFlow | Developed by Raunak Sharma</span>
+      <span>Offline Documentation · v1.0</span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
